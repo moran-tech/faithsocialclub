@@ -49,7 +49,7 @@ export const PAST_EVENTS: LinksEvent[] = [
     date: 'Sat, Nov 21, 2026',
     time: '4:00 – 6:00 PM',
     title: 'Bowling Night',
-    tagline: 'Full - join the waitlist',
+    tagline: 'Strikes and good company',
     location: 'The Zone Bowling Centre, Coquitlam',
     url: 'https://www.meetup.com/coworking-surrey-hosted-by-morantech/events/317448447/',
     // Photo: Engin Akyurt, https://unsplash.com/photos/a-bowling-ball-on-a-bowling-alley-YxiW_hx3lyA
