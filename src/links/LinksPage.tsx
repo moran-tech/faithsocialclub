@@ -3,7 +3,7 @@ import { NewsletterForm } from '../NewsletterForm.tsx';
 import { CITY, INSTAGRAM_URL, MEETUP_URL } from '../config.ts';
 import { EventArtwork } from './EventArtwork.tsx';
 import { trackLinkClick } from './analytics.ts';
-import { LINKS_EVENTS, type LinksEvent } from './events.ts';
+import { LINKS_EVENTS, PAST_EVENTS, type LinksEvent } from './events.ts';
 
 function Spark({ className = '' }: { className?: string }) {
   return (
@@ -28,14 +28,17 @@ function entranceStyle(index: number): CSSProperties {
   return { '--entrance-delay': `${index * 85}ms` } as CSSProperties;
 }
 
-function EventLink({ event, index }: { event: LinksEvent; index: number }) {
+function EventLink({ event, index, past = false }: { event: LinksEvent; index: number; past?: boolean }) {
   const photo = event.photos?.[0];
   const image = photo?.src ?? event.image;
   const dayLabel = event.date ?? (event.day ? `Every ${event.day}` : undefined);
 
   return (
-    <li className="links-reveal" style={entranceStyle(index)}>
-      <a className={`event-link event-link--${event.accent}`} href={event.url ?? MEETUP_URL}>
+    <li className={past ? undefined : 'links-reveal'} style={past ? undefined : entranceStyle(index)}>
+      <a
+        className={`event-link event-link--${event.accent}${past ? ' event-link--past' : ''}`}
+        href={event.url ?? MEETUP_URL}
+      >
         {(image || event.artwork) && (
           <div className="event-link__photo">
             {event.artwork ? (
@@ -46,7 +49,7 @@ function EventLink({ event, index }: { event: LinksEvent; index: number }) {
                 alt={photo?.alt ?? `Friends playing board games around a café table at ${event.title}`}
                 width={photo?.width ?? 735}
                 height={photo?.height ?? 941}
-                loading={index < 2 ? 'eager' : 'lazy'}
+                loading={!past && index < 2 ? 'eager' : 'lazy'}
                 decoding="async"
               />
             )}
@@ -62,7 +65,7 @@ function EventLink({ event, index }: { event: LinksEvent; index: number }) {
           <div className="event-link__bottom">
             <span>
               {event.time && <span className="event-link__time">{event.time}</span>}
-              <span className="event-link__cta">RSVP on Meetup</span>
+              <span className="event-link__cta">{past ? 'View on Meetup' : 'RSVP on Meetup'}</span>
             </span>
             <Arrow />
           </div>
@@ -169,6 +172,23 @@ export default function LinksPage() {
                 <EventLink event={event} index={index} key={event.id} />
               ))}
             </ul>
+
+            {PAST_EVENTS.length > 0 && (
+              <details className="links-past" data-analytics-section="Past events">
+                <summary className="links-past__summary">
+                  <span className="links-past__title">Past events</span>
+                  <span className="links-past__count">{PAST_EVENTS.length}</span>
+                  <span className="links-past__toggle" aria-hidden="true">
+                    +
+                  </span>
+                </summary>
+                <ul className="links-stack links-past__stack">
+                  {PAST_EVENTS.map((event, index) => (
+                    <EventLink event={event} index={index} key={event.id} past />
+                  ))}
+                </ul>
+              </details>
+            )}
           </section>
 
           <nav
