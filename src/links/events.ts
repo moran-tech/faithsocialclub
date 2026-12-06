@@ -19,12 +19,37 @@ const coworking = EVENTS.find((event) => event.id === 'coworking');
 // the homepage keeps its weekly coworking and board game copy separately.
 export const LINKS_EVENTS: LinksEvent[] = [
   {
+    id: 'shipyards-christmas-market',
+    day: 'Saturday',
+    date: 'Sat, Dec 19, 2026',
+    time: '6:00 – 8:00 PM',
+    title: 'Shipyards Christmas Market Meetup',
+    tagline: 'Warm drinks and holiday stalls',
+    location: 'The Shipyards, 125 Victory Ship Way, North Vancouver',
+    url: 'https://www.meetup.com/coworking-surrey-hosted-by-morantech/events/317571193/',
+    // Photo: Michelangelo Azzariti (@michelangeloazzariti), https://unsplash.com/photos/a-christmas-market-with-lots-of-decorations-and-lights-RwewI1Mdx-s
+    photos: [
+      {
+        src: '/images/links-christmas-market.webp',
+        alt: 'A Christmas market stall at dusk, hung with string lights and packed with Santa ornaments and holiday decorations',
+        width: 800,
+        height: 600,
+        orientation: 'landscape',
+      },
+    ],
+    accent: 'peach',
+  },
+];
+
+// Meetup events that have already happened, shown collapsed under the plans.
+export const PAST_EVENTS: LinksEvent[] = [
+  {
     id: 'bowling-night',
     day: 'Saturday',
     date: 'Sat, Nov 21, 2026',
     time: '4:00 – 6:00 PM',
     title: 'Bowling Night',
-    tagline: 'Full - join the waitlist',
+    tagline: 'Strikes and good company',
     location: 'The Zone Bowling Centre, Coquitlam',
     url: 'https://www.meetup.com/coworking-surrey-hosted-by-morantech/events/317448447/',
     // Photo: Engin Akyurt, https://unsplash.com/photos/a-bowling-ball-on-a-bowling-alley-YxiW_hx3lyA
